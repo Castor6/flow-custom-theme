@@ -1,0 +1,31 @@
+[
+  {
+    "id": 1,
+    "priority": 2,
+    "action": { "type": "allow" },
+    "condition": {
+      "regexFilter": "^https://flow[.]google[.]com/(project/[^?#]+)?[?]([^#]*&)?hl=",
+      "requestMethods": ["get"],
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "addOrReplaceParams": [{ "key": "hl", "value": "zh-CN" }]
+          }
+        }
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://flow[.]google[.]com/(project/[^?#]+)?([?].*)?$",
+      "requestMethods": ["get"],
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flow 浅色助手</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="preferences.js" defer></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <img src="icons/48.png" alt="" width="34" height="34">
+      <h1>Flow 浅色助手</h1>
+      <a href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">
+        打开 Flow
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </header>
+    <main>
+      <fieldset>
+        <legend>页面配色</legend>
+        <div class="choices">
+          <label class="mist">
+            <input type="radio" name="tone" value="mist">
+            <span class="sample" aria-hidden="true"></span>雾蓝
+          </label>
+          <label class="paper">
+            <input type="radio" name="tone" value="paper">
+            <span class="sample" aria-hidden="true"></span>纸白
+          </label>
+          <label class="warm">
+            <input type="radio" name="tone" value="warm">
+            <span class="sample" aria-hidden="true"></span>暖白
+          </label>
+          <label class="site">
+            <input type="radio" name="tone" value="site">
+            <span class="sample" aria-hidden="true"></span>原主题
+          </label>
+        </div>
+      </fieldset>
+      <label class="locale">
+        <span>优先使用简体中文</span>
+        <input type="checkbox" role="switch" id="chinese" aria-describedby="hint">
+      </label>
+      <p id="hint">下次打开或刷新时生效。链接已指定的语言会保留。</p>
+    </main>
+    <footer>
+      <span id="status" role="status">仅在 Flow 首页和项目页生效</span>
+      <button id="reset" type="button">恢复默认</button>
+    </footer>
+  </body>
+</html>

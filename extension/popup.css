@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+body {
+  width: 342px;
+  margin: 0;
+  color: #1c2a3c;
+  background: white;
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+header, footer, .locale, .choices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header { padding: 19px 20px; border-bottom: 1px solid #e6ebf2; gap: 10px; }
+h1 { margin: 0 auto 0 0; font-size: 17px; font-weight: 650; }
+a, button { color: #245aa2; font: inherit; font-size: 12px; cursor: pointer; }
+a { display: inline-flex; gap: 4px; align-items: center; text-decoration: none; }
+button { background: none; padding: 4px 0; border: 0; }
+a:hover, button:hover { text-decoration: underline; }
+main { padding: 18px 20px 20px; }
+fieldset { border: 0; padding: 0 0 19px; margin: 0 0 18px; border-bottom: 1px solid #e6ebf2; }
+legend, .locale { padding: 0; font-weight: 600; }
+.choices { margin-top: 12px; gap: 10px; }
+label { cursor: pointer; }
+.choices label { position: relative; flex: 1; text-align: center; font-size: 13px; color: #4b5c72; }
+.choices input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mist { --sky: #e8effa; --plane: #97b9eb; --panel: #fff; }
+.paper { --sky: #fff; --plane: #acb6c2; --panel: #eef1f5; }
+.warm { --sky: #faf3e5; --plane: #d3a170; --panel: #fffdfa; }
+.site { --sky: #25282e; --plane: #9ea6b2; --panel: #484b50; }
+.sample {
+  display: block;
+  height: 48px;
+  margin: 2px 1px 8px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #1c30441c;
+  background: var(--sky);
+  position: relative;
+}
+.sample::before, .sample::after {
+  content: "";
+  position: absolute;
+  border-radius: 5px;
+  left: 9px;
+}
+.sample::before { width: 16px; height: 5px; top: 10px; background: var(--plane); }
+.sample::after { right: 9px; height: 18px; bottom: 9px; background: var(--panel); }
+.choices label:has(:checked) { color: #204f90; font-weight: 600; }
+.choices input:checked + .sample { outline: 2px solid #2c65b2; outline-offset: 2px; }
+.choices input:focus-visible + .sample { outline: 3px double #163565; outline-offset: 3px; }
+#chinese {
+  appearance: none;
+  width: 37px;
+  height: 22px;
+  border-radius: 15px;
+  background: #798696;
+  cursor: pointer;
+  margin: 0;
+  padding: 3px;
+}
+#chinese::before { content: ""; display: block; width: 16px; height: 16px; background: white; border-radius: 50%; }
+#chinese:checked { background: #245aa2; }
+#chinese:checked::before { transform: translateX(15px); }
+p, footer { font-size: 12px; color: #54667b; }
+p { margin: 8px 0 0; }
+footer { background: #f5f8fc; padding: 10px 20px; }
+@media (forced-colors: active) {
+  #chinese, .choices input { appearance: auto; position: static; width: auto; height: auto; opacity: 1; }
+  #chinese::before, .sample { display: none; }
+}

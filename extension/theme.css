@@ -1,0 +1,182 @@
+/* Let Flow's native light theme handle layout, icons, menus and media overlays. */
+html[data-flow-light] {
+  --fl-canvas: #f3f6fb;
+  --fl-surface: #fff;
+  --fl-ink: #1c2a3c;
+  --fl-muted: #52647b;
+  --fl-accent: #235ca8;
+  --fl-active: #dceaff;
+  --fl-line: #d5dfec;
+  --fl-chip: #edf2f9;
+  --fl-shadow: 0 6px 22px rgb(31 58 94 / 8%), 0 2px 5px rgb(31 58 94 / 4%);
+  --fl-border: inset 0 0 0 1px var(--fl-line);
+  color-scheme: light !important;
+  background-color: var(--fl-canvas) !important;
+  color: var(--fl-ink) !important;
+}
+
+html[data-flow-light="paper"] {
+  --fl-canvas: #fff;
+  --fl-ink: #202124;
+  --fl-muted: #596069;
+  --fl-accent: #36485f;
+  --fl-active: #e4eaf1;
+  --fl-line: #dcdfe4;
+  --fl-chip: #f3f4f6;
+}
+
+html[data-flow-light="warm"] {
+  --fl-canvas: #faf7f0;
+  --fl-surface: #fffefa;
+  --fl-ink: #362f29;
+  --fl-muted: #6e6052;
+  --fl-accent: #87451c;
+  --fl-active: #f9e5d0;
+  --fl-line: #e5dcd1;
+  --fl-chip: #f4eee6;
+  --fl-shadow: 0 6px 22px rgb(88 58 26 / 8%), 0 2px 5px rgb(88 58 26 / 4%);
+}
+
+html[data-flow-light] body {
+  --background-neutral-000: var(--fl-canvas);
+  --background-floating: var(--fl-surface);
+  --foreground-neutral-000: var(--fl-ink);
+  --foreground-neutral-100: var(--fl-ink);
+  --foreground-neutral-200: var(--fl-muted);
+  --foreground-color-100: var(--fl-ink);
+  --foreground-color-200: var(--fl-muted);
+  --shadow-color-harsh: rgb(31 58 94 / 14%);
+  --shadow-color-soft: rgb(31 58 94 / 8%);
+  color-scheme: light !important;
+}
+
+/* The Google bar sets its own SVG fill independently of Flow's theme. */
+html[data-flow-light] flow-header-user-icon a[href*="/about/products"] svg {
+  color: #000 !important;
+  fill: currentColor !important;
+}
+
+html[data-flow-light] flow-project-page .project-sidenav {
+  background-color: var(--fl-surface) !important;
+  box-shadow: 1px 0 0 var(--fl-line) !important;
+}
+
+html[data-flow-light] :is(
+  flow-media-filter-bar .filter-capsule,
+  flow-media-grid-controls .view-dropdown-button,
+  .flow-settings-dialog-panel .mat-mdc-dialog-surface,
+  .cdk-overlay-pane .agent-settings-popover
+) {
+  background-color: var(--fl-surface) !important;
+  box-shadow: var(--fl-border), var(--fl-shadow) !important;
+}
+
+html[data-flow-light] :is(
+  flow-home-page .home-tab-pill[aria-selected="true"],
+  flow-agent-centric-nav-rail .mdc-list-item--activated,
+  flow-media-filter-bar .filter-segment[aria-pressed="true"],
+  flow-settings-dialog .settings-nav-item[aria-selected="true"]
+) {
+  color: var(--fl-accent) !important;
+  background-color: var(--fl-active) !important;
+}
+
+/* The prominent homepage composer has hard-coded dark colors even in light mode. */
+html[data-flow-light] flow-base-prompt-box .base-prompt-box {
+  --prompt-box-chip-active-color: var(--fl-ink);
+  --prompt-box-chip-background: var(--fl-chip);
+  --prompt-box-chip-open-background: var(--fl-active);
+  --prompt-box-chip-hover-background: var(--fl-active);
+  --prompt-box-chip-open-shadow: 0 0 0 2px var(--fl-accent);
+  --prompt-box-chip-shadow: var(--fl-border);
+  background: var(--fl-surface) !important;
+  box-shadow: var(--fl-border), var(--fl-shadow) !important;
+  color: var(--fl-ink) !important;
+}
+
+html[data-flow-light] flow-base-prompt-box .base-prompt-box:focus-within {
+  outline-color: var(--fl-accent) !important;
+  box-shadow: inset 0 0 0 1.5px var(--fl-accent), var(--fl-shadow) !important;
+}
+
+/* Without a conversation header this wrapper is a square, layout-only box. */
+html[data-flow-light] flow-creative-agent-prompt-box .compact-layout.agent-card {
+  background-color: var(--fl-chip) !important;
+  box-shadow: var(--fl-border) !important;
+}
+
+html[data-flow-light] flow-creative-agent-prompt-box .base-prompt-box.compact {
+  --fl-shadow: 0 4px 16px color-mix(in srgb, var(--fl-ink) 7%, transparent);
+  background-clip: padding-box !important;
+  border-color: transparent !important;
+  backdrop-filter: none !important;
+}
+
+html[data-flow-light] flow-base-prompt-box :is(flow-rich-text-editor, .ProseMirror) {
+  caret-color: var(--fl-accent) !important;
+  color: var(--fl-ink) !important;
+}
+
+html[data-flow-light] flow-base-prompt-box :is(
+  .prosemirror-placeholder, .add-ingredient-button, .add-icon, .add-menu-trigger,
+  .settings-trigger-button, .agent-settings-button
+) {
+  color: var(--fl-muted) !important;
+}
+
+html[data-flow-light] flow-base-prompt-box :is(
+  .agent-settings-button, .settings-trigger-button, .add-menu-trigger
+) {
+  background-color: var(--fl-chip) !important;
+}
+
+html[data-flow-light] flow-base-prompt-box :is(
+  .agent-settings-button, .settings-trigger-button, .add-ingredient-button, .add-menu-trigger
+):is(:hover, [aria-expanded="true"]) {
+  color: var(--fl-accent) !important;
+  background-color: var(--fl-active) !important;
+}
+
+html[data-flow-light] flow-generate-icon-button .generate-icon-button {
+  color: white !important;
+  background-color: var(--fl-accent) !important;
+}
+
+html[data-flow-light] flow-generate-icon-button :is(.generate-icon-button:disabled,
+    .generate-icon-button[aria-disabled="true"], .mat-mdc-button-disabled) {
+  color: var(--fl-muted) !important;
+  background-color: var(--fl-chip) !important;
+}
+
+html[data-flow-light] flow-generate-icon-button .generate-icon {
+  color: inherit !important;
+}
+
+html[data-flow-light] :is(.agent-settings-popover, flow-settings-dialog) :is(
+  .radio-option, .image-defaults-row, .video-defaults-row, .toggle-group
+) {
+  background-color: var(--fl-chip) !important;
+}
+
+html[data-flow-light] :is(.agent-settings-popover, flow-settings-dialog) :is(
+  .radio-option-selected, .mat-button-toggle-checked, .radio-option:hover,
+  .image-defaults-row:hover, .video-defaults-row:hover
+) {
+  background-color: var(--fl-active) !important;
+  color: var(--fl-accent) !important;
+}
+
+/* Keep the labels legible over light example artwork. */
+html[data-flow-light] flow-quick-action-card .quick-action-card-ramp-shade {
+  background-image: linear-gradient(transparent 10%, rgb(0 0 0 / 65%) 78%, rgb(0 0 0 / 76%)) !important;
+}
+
+html[data-flow-light] :is(
+  flow-quick-action-card .quick-action-card-title,
+  flow-quick-action-card .quick-action-card-desc,
+  flow-compact-promotion-banner-card .compact-banner-headline-text
+) {
+  text-wrap: balance;
+  color: #fff !important;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 30%);
+}
