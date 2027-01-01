@@ -119,6 +119,11 @@ test("only Flow home and project navigations receive a locale, preserving links"
     ["/project/mock/scene/4", "/project/mock/scene/4?hl=zh-CN"],
     ["/project/mock?src=link&hl=en", "/project/mock?src=link&hl=en"],
     ["/?hl=zh-CN&src=direct", "/?hl=zh-CN&src=direct"],
+    ["/u/2/?pli=1&hl=zh-CN", "/u/2/?pli=1&hl=zh-CN"],
+    ["/u/0/", "/u/0/?hl=zh-CN"],
+    ["/u/2/?pli=1#start", "/u/2/?pli=1&hl=zh-CN#start"],
+    ["/u/12/project/mock/scene/4?item=2#keep", "/u/12/project/mock/scene/4?item=2&hl=zh-CN#keep"],
+    ["/u/1/project/mock?src=link&hl=en", "/u/1/project/mock?src=link&hl=en"],
   ]) {
     await page.goto(host + path);
     await waitForTone("mist");
@@ -126,7 +131,11 @@ test("only Flow home and project navigations receive a locale, preserving links"
     const title = (await page.locator("button.quick-action-card-title").textContent()).trim();
     assert.equal(title, expected.includes("hl=en") ? "Extend Video" : "延长视频");
   }
-  for (const url of [host + "/academy", host + "/api/generate", "https://example.org/project/mock"]) {
+  for (const url of [
+    host + "/academy", host + "/api/generate", "https://example.org/project/mock",
+    host + "/u/2/academy/", host + "/u/2/api/generate", host + "/u/abc/project/mock",
+    host + "/u/2/other/project/mock", host + "/u/2/privacy/?hl=zh-CN",
+  ]) {
     await page.goto(url);
     assert.equal(page.url(), url);
     assert.equal(await page.locator("html").getAttribute("class"), "dark-theme other");
@@ -215,7 +224,7 @@ test("dynamically inserted settings and updated percentages are translated", asy
 
 test("popup changes both tabs live, keeps the draft, and restores native classes", async () => {
   const second = await context.newPage();
-  await second.goto(host + "/project/second");
+  await second.goto(host + "/u/2/project/second");
   await waitForTone("mist", second);
   await page.locator(".ProseMirror").fill("Watch my unsubmitted draft");
   for (const [tone, color] of [["warm", "rgb(250, 247, 240)"], ["paper", "rgb(255, 255, 255)"], ["site", "rgb(0, 0, 0)"]]) {

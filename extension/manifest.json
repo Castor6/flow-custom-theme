@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Flow 浅色助手",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "为 Google Flow 首页和项目编辑器提供三种浅色配色，优先使用简体中文，补齐部分英文界面文案。非官方扩展。",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAkqCcW+Myu4tmZJw7P/99vEbAQHfCpO2PYqCWUl9YzSanavgjSLFt3TQUSabSBpL6bI0ZyB5U3qTVzAzNzOhp4WhOyA0QyWpLpnsd1x7tnx7LJZJl2fN7xaeEHGM9jfaswIz9igP3olRjPoypkLc7pH+3nBiT9I4XQYq9l5P9OrwJY+gASlY2CzcDxosHU34/8gHBRXfOcKaHovv5qrJAfT5dhjxgujqz/TNga6uYrPnjCiT9i93IboWlsCp7pRvQ79mqvzcVGGCXl2Budu0itDC3QaJUfc8hwC3BZ2s8WK2HvF/iao1PNmpbyCPMg+uNHgsbt/kL3HDEUMCCsl/eqwIDAQAB",
   "icons": {
@@ -38,7 +38,10 @@
       "matches": [
         "https://flow.google.com/",
         "https://flow.google.com/?*",
-        "https://flow.google.com/project/*"
+        "https://flow.google.com/project/*",
+        "https://flow.google.com/u/*/",
+        "https://flow.google.com/u/*/?*",
+        "https://flow.google.com/u/*/project/*"
       ],
       "run_at": "document_start",
       "css": [

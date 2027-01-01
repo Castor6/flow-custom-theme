@@ -4,7 +4,7 @@
     "priority": 2,
     "action": { "type": "allow" },
     "condition": {
-      "regexFilter": "^https://flow[.]google[.]com/(project/[^?#]+)?[?]([^#]*&)?hl=",
+      "regexFilter": "^https://flow[.]google[.]com/(u/[0-9]+/)?(project/[^?#]+)?[?]([^#]*&)?hl=",
       "requestMethods": ["get"],
       "resourceTypes": ["main_frame"]
     }
@@ -23,7 +23,7 @@
       }
     },
     "condition": {
-      "regexFilter": "^https://flow[.]google[.]com/(project/[^?#]+)?([?].*)?$",
+      "regexFilter": "^https://flow[.]google[.]com/(u/[0-9]+/)?(project/[^?#]+)?([?].*)?$",
       "requestMethods": ["get"],
       "resourceTypes": ["main_frame"]
     }

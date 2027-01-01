@@ -1,9 +1,10 @@
 {
   "name": "flow-custom-theme",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Local development tools for the Flow light theme extension",
   "scripts": {
+    "build": "node tools/package.mjs --unpacked",
     "icons": "node tools/icons.mjs",
     "test": "node --test tests/*.test.mjs",
     "pack:extension": "node tools/package.mjs"

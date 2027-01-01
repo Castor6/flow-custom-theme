@@ -42,14 +42,16 @@
 
 ## 权限和实现
 
-- 站点权限仅限 `https://flow.google.com/*`。内容脚本匹配首页和 `/project/…`。声明式规则仅处理这些位置的顶层 GET 导航，不改写接口、生成请求或媒体下载。
+- 站点权限仅限 `https://flow.google.com/*`。首页和项目页都支持多账号路径，例如 `/u/2/` 和 `/u/2/project/…`。语言规则仅处理这些位置的顶层 GET 导航，不改写接口、生成请求或媒体下载。
 - 复用 Flow 自带的 `light-theme` 配色，单独调整提示框、导航和弹窗。没有对页面、图片、视频、画布应用反色滤镜。
 - 只在简体中文界面，对指定组件中的已知界面文案做本地替换，跳过编辑区、项目标题和素材内容。扩展没有外部翻译请求、远程脚本、遥测或 API 密钥。
 - Flow 改版时，优先核对 `extension/theme.css` 的组件选择器和 `extension/translations.js` 的界面文案。扩展清单的 [key](https://developer.chrome.com/docs/extensions/reference/manifest/key) 是公开标识材料，便于从不同目录加载时保持同一扩展 ID。
 
 ## 开发与验证
 
-扩展源码可以直接加载。下面的命令仅供维护和自动化测试使用，需要 Node.js 22 和 npm。
+扩展源码可以直接加载。需要独立的本地构建目录时，运行 `npm run build`，在浏览器中加载 `dist/flow-light/`。后续更新时重新构建并在扩展管理页点击「重新加载」即可。
+
+下面的命令仅供维护和自动化测试使用，需要 Node.js 22 和 npm。
 
 ```powershell
 npm ci

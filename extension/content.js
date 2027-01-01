@@ -1,6 +1,9 @@
 "use strict";
 
 (() => {
+  // Manifest wildcards can span multiple segments and cannot require a numeric account.
+  if (!/^\/(?:u\/\d+\/)?(?:project\/.+)?$/.test(location.pathname)) return;
+
   const html = document.documentElement;
   const originals = new Map();
   let tone = "site";
